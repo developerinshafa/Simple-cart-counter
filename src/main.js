@@ -1,56 +1,80 @@
-const counterDisplay = document.getElementById('counter');
-const plusBtn = document.getElementById('plusBtn');
-const minusBtn = document.getElementById('minusBtn');
-const addBtn = document.getElementById('addBtn');
-const total = document.getElementById('total');
-let count = 0; 
-const toggleBtn = document.getElementById('theme-toggle-btn');
+const cards = document.querySelectorAll(".card");
+
+const cartCount = document.getElementById("cart-count");
+const cartModal = document.getElementById("cart-modal");
+const cartItems = document.getElementById("cart-items");
+const cartIcon = document.getElementById("cart-icon");
+
+const toggleBtn = document.getElementById("theme-toggle-btn");
 const body = document.body;
 
-console.log(plusBtn);
+let totalCartItems = 0;
+let cartData = [];
 
- function updateDisplay() {
-  counterDisplay.textContent = count;
-  if (count == 0) {
-    counterDisplay.classList.remove('green');
-    counterDisplay.classList.add('red');
-  } else {
-    counterDisplay.classList.remove('red');
-    counterDisplay.classList.add('green');
-  }
+// OPEN CART
+cartIcon.addEventListener("click", () => {
+  cartModal.classList.toggle("hidden");
+});
+
+// PRODUCTS
+cards.forEach((card) => {
+  const addBtn = card.querySelector(".add-cart-btn");
+  const counterDisplay = card.querySelector(".count-num");
+
+  const productName = card.querySelector("h3").textContent;
+  const productPrice = Number(card.querySelector(".product-rate").textContent);
+
+  let count = 0;
+
+  // ADD TO CART
+  addBtn.addEventListener("click", () => {
+    count++;
+
+    totalCartItems++;
+    cartCount.textContent = totalCartItems;
+
+    // check product already exists
+    let existing = cartData.find(item => item.name === productName);
+
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cartData.push({
+        name: productName,
+        price: productPrice,
+        quantity: 1
+      });
+    }
+
+    counterDisplay.textContent = `${count} Items`;
+
+    updateCartUI();
+  });
+});
+
+// UPDATE CART UI
+function updateCartUI() {
+  cartItems.innerHTML = "";
+
+  cartData.forEach((item) => {
+    const div = document.createElement("div");
+
+    div.className = "bg-gray-100 p-2 rounded flex justify-between";
+
+    div.innerHTML = `
+      <div>
+        <p class="font-bold">${item.name}</p>
+        <p>RS ${item.price}</p>
+      </div>
+      <span>x${item.quantity}</span>
+    `;
+
+    cartItems.appendChild(div);
+  });
 }
 
-plusBtn.addEventListener('click', function() {
-  count++;
-  updateDisplay();
-});
-// plusBtn.addEventListener('click', function() {
-//   total++;
-//   updateDisplay();
-// });
-
-
-// minusBtn.addEventListener('click', function() {
-//   count--;
-//   updateDisplay();
-// });
-
-minusBtn.addEventListener('click', function() {
-   if (count > 0) {
-    count--;
-  }
-    updateDisplay();
-});
-addBtn.addEventListener('click', function() {
-  count = 0;
-  updateDisplay();
-
-});
-
-updateDisplay();
-
-
-toggleBtn.addEventListener('click', () => {
-  body.classList.toggle('dark-mode');
-
+// DARK MODE
+toggleBtn.addEventListener("change", () => {
+  body.classList.toggle("bg-black");
+  body.classList.toggle("text-white");
 });
