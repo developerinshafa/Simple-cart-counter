@@ -41,6 +41,11 @@ Checkout page
 
 Payment integration UI
 
+---
+Link: https://simple-cart-counter-dark-light-mode.netlify.app/
+
+GitHub: https://github.com/developerinshafa/Simple-cart-counter/
+
 
 ## Author
 
